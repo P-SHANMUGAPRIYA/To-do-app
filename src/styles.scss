@@ -1,0 +1,11 @@
+.title{
+  font-family: "Delius",cursive;
+  background-color:#d1becf;
+   height: 100vh; width: 100vw;
+   overflow:hidden;
+}
+.completed{
+  text-decoration: line-through;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}

@@ -1,0 +1,39 @@
+<div class="card shadow w-50 mx-auto p-4 mt-3 text-white fs-3" style="background-color: #bb7e8c;">
+
+  <h1 class="mb-4 text-center">To-do List</h1>
+
+  <div class="row justify-content-center align-items-center mb-3">
+
+    <div class="col-8">
+      <input type="text" [(ngModel)]="newTask" class="form-control" placeholder="Add Something....">
+    </div>
+
+    <div class="col-3">
+      <button class="btn w-100" (click)="addTask()" style="background-color: #f3d9dc;">Add</button>
+    </div>
+
+  </div>
+
+  <div class="list px-5">
+
+    @for(task of listItems; track task; let i = $index){
+    <div class="d-flex align-items-center mb-3">
+
+      <input type="checkbox" [checked]="task.completed" (change)="toggleTask(i)"
+        style="accent-color: #a1c6ea; transform: scale(1.5); cursor: pointer; margin-right: 15px;">
+
+      <span [class.completed]="task.completed">{{ task.text }}</span>
+
+      <div class="ms-auto">
+        <button class="btn" style="background-color: #dbbbf5;" (click)="editTask(i)">Edit</button>
+        <button class="btn ms-2" style="background-color: #f5baf3;" (click)="deleteTask(i)">Delete</button>
+      </div>
+
+    </div>
+    }
+
+  </div>
+
+</div>
+
+<router-outlet></router-outlet>
